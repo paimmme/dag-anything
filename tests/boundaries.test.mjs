@@ -1,8 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
-import {mkdtempSync,mkdirSync,existsSync,readFileSync,writeFileSync,rmSync,symlinkSync,cpSync,renameSync} from 'node:fs';
-import {join} from 'node:path';
+import {mkdtempSync,mkdirSync,existsSync,readFileSync,writeFileSync,rmSync,symlinkSync,copyFileSync,renameSync} from 'node:fs';
+import {dirname,join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {fileURLToPath} from 'node:url';
 import * as api from '../src/index.mjs';
@@ -35,7 +35,16 @@ test('new work builds from a real path and an absolute directory alias',async t=
   const {file,dir}=workspace(t);
   const base=file('package');
   mkdirSync(base);
-  for(const name of ['src','runtime','ui','examples','build.mjs','LICENSE.md','package.json'])cpSync(join(root,name),join(base,name),{recursive:true});
+  // Node 22 on Windows can misencode Unicode paths in recursive cpSync.
+  const inputs=read(join(root,'tools/files.txt')).trimEnd().split('\n').filter(name=>
+    /^(?:src|runtime|ui|examples)\//u.test(name)||['build.mjs','LICENSE.md','package.json'].includes(name));
+  assert.ok(inputs.includes('src/lens.mjs'));
+  for(const name of inputs){
+    const source=join(root,name),target=join(base,name);
+    mkdirSync(dirname(target),{recursive:true});
+    copyFileSync(source,target);
+    assert.deepEqual(readFileSync(target),readFileSync(source),name);
+  }
   const alias=file('project alias');
   symlinkSync(base,alias,'junction');
   for(const [i,cwd] of [base,alias].entries()){

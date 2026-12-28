@@ -4,7 +4,7 @@ import {spawnSync,spawn} from 'node:child_process';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {mkdtempSync,readFileSync,writeFileSync,rmSync,cpSync,symlinkSync,existsSync,mkdirSync} from 'node:fs';
+import {mkdtempSync,readFileSync,writeFileSync,rmSync,copyFileSync,symlinkSync,existsSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {once} from 'node:events';
 import * as api from '../src/index.mjs';
@@ -29,8 +29,9 @@ function init(dir) {
   call(dir,['new','-','第一版','--source','记录 二.txt'],0,'读数是 8。需核对仪表。');
 }
 const add=(out='第二版')=>['add','第一版','-',out,'--ref','s1','--relation','supports','--quote',q];
+const caseFiles=['state.json','review.html','receipt.json'];
 function tree(dir,leaf) {
-  return ['state.json','review.html','receipt.json'].map(file=>createHash('sha256').update(readFileSync(join(dir,leaf,file))).digest('hex'));
+  return caseFiles.map(file=>createHash('sha256').update(readFileSync(join(dir,leaf,file))).digest('hex'));
 }
 
 test('new/list/show/add/verify round trip via stdin, named selection and native import',t=>{
@@ -129,9 +130,11 @@ test('input and integrity errors are distinct and no command silently overwrites
   assert.equal(call(dir,['new','alias','x'],2).error,'file_type');
   mkdirSync(join(dir,'未完成'));
   assert.equal(call(dir,['verify','未完成'],4).error,'integrity');
-  for (const name of ['state.json','review.html','receipt.json']) {
-    const folder=join(dir,'copy-'+name);
-    cpSync(join(dir,'第一版'),folder,{recursive:true});
+  for (const name of caseFiles) {
+    const leaf='copy-'+name,folder=join(dir,leaf);
+    mkdirSync(folder);
+    for(const member of caseFiles)copyFileSync(join(dir,'第一版',member),join(folder,member));
+    assert.deepEqual(tree(dir,leaf),hashes);
     writeFileSync(join(folder,name),readFileSync(join(folder,name),'utf8')+' ');
     assert.equal(call(dir,['verify',folder],4).error,'integrity');
   }
