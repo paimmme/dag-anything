@@ -1,0 +1,26 @@
+name: First-use or documentation feedback
+description: Tell us which step was unclear and what you expected.
+title: "[Docs] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use the fictional example. Do not paste private content or a workspace. For security concerns follow SECURITY.md.
+  - type: input
+    id: step
+    attributes:
+      label: Version, page and step
+      placeholder: "Version, README language, heading or command"
+    validations:
+      required: true
+  - type: textarea
+    id: confusion
+    attributes:
+      label: What did you try and where did you stop?
+      description: Please describe what you thought the control or label meant.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested wording or example

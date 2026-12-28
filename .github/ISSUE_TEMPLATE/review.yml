@@ -1,0 +1,56 @@
+name: Review or reporting problem
+description: Reproduce an incorrect location, direction, revision, or export with invented material.
+title: "[Review] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use invented text only. Never attach a workspace, full report, token, real transcript, or private file path.
+        For a possible security or disclosure problem, stop here and follow SECURITY.md.
+  - type: input
+    id: build
+    attributes:
+      label: Version and entry point
+      description: Give the release tag or revision and the browser, CLI, or project Skill you used.
+      placeholder: "Tag or commit, OS, browser or Node version"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it happen?
+      options:
+        - Creating a review
+        - Selecting a quote
+        - Adding or challenging a claim
+        - Withholding or restoring a source
+        - Revising a source
+        - Exporting or reopening
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Smallest fictional example
+      description: Provide one invented claim, the relevant invented sentence, and the link you proposed.
+      placeholder: |
+        Claim — A deposit updates the record immediately.
+        Source — Only a staff scan updates the record.
+        Link — Challenge
+    validations:
+      required: true
+  - type: textarea
+    id: compare
+    attributes:
+      label: Steps, expected result, and observed result
+      description: Include the active revision and any withheld item. For CLI reports include the exit code.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Sharing check
+      options:
+        - label: I used invented material and excluded private data and credentials.
+          required: true

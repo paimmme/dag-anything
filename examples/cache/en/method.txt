@@ -1,0 +1,3 @@
+Sort five times from shortest to longest. The third is the median.
+Relative decrease = (previous median − new median) / previous median.
+One replay per request in each configuration. We recorded elapsed time only.

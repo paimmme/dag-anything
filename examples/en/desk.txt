@@ -1,0 +1,3 @@
+Return service · Fictional policy
+The outside box accepts books after closing.
+Deposits do not update the loan record. A staff scan the next day updates it.

@@ -1,0 +1,3 @@
+Readers can return books outside after the library closes.
+The loan record updates as soon as a book enters the return box.
+The new box has cut waiting times in half.

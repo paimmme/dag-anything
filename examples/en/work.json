@@ -1,0 +1,171 @@
+{
+  "version": "dag-work/2",
+  "seed": {
+    "version": "dag-sources/1",
+    "bundleId": "4e4071bc47b583a5c52f3ce64b0def9a4c1ac0399af1dbc8ae21030b7fa7f05d",
+    "sources": [
+      {
+        "id": "a",
+        "title": "answer.txt",
+        "role": "answer",
+        "text": "Readers can return books outside after the library closes.\nThe loan record updates as soon as a book enters the return box.\nThe new box has cut waiting times in half.\n",
+        "sha256": "e688f7b6b30da0b8ca02760889afdd40427e0621dc16f93eb8f4095d9e5a61b6"
+      },
+      {
+        "id": "s1",
+        "title": "desk.txt",
+        "role": "source",
+        "text": "Return service · Fictional policy\nThe outside box accepts books after closing.\nDeposits do not update the loan record. A staff scan the next day updates it.\n",
+        "sha256": "04d848576c683b6d650a09ae6a8deceafb19b369433e418f2cd5301375e5ba0c"
+      },
+      {
+        "id": "s2",
+        "title": "log.txt",
+        "role": "source",
+        "text": "Desk log · Synthetic example\n18:00  Library closed\n20:15  Outside box accepted one book\n",
+        "sha256": "07b97928c2826cfc3ab6a098d337b1893704354a383cfd12959ae93191c1dda1"
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "d54f0b334560494436258afccc63430c49984dfd7848b1d44103d9f7e0497d7e",
+        "focus": [
+          "q1"
+        ],
+        "include": [
+          "s1.2",
+          "s2.2",
+          "s2.3"
+        ],
+        "lang": "en",
+        "ticket": "c5bd61eb4c37212b68617b11"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "c5bd61eb4c37212b68617b11",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q1",
+            "needs": {
+              "any": [
+                "policy",
+                {
+                  "all": [
+                    "closed",
+                    "returned"
+                  ]
+                }
+              ]
+            },
+            "note": "The policy describes the service. Together, the two log entries also show an after-hours return."
+          }
+        ],
+        "add": [
+          {
+            "id": "policy",
+            "kind": "rule",
+            "text": "The outside box accepts books after closing.",
+            "cite": [
+              "s1.2"
+            ]
+          },
+          {
+            "id": "closed",
+            "kind": "observation",
+            "text": "18:00  Library closed",
+            "cite": [
+              "s2.2"
+            ]
+          },
+          {
+            "id": "returned",
+            "kind": "observation",
+            "text": "20:15  Outside box accepted one book",
+            "cite": [
+              "s2.3"
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "0236b8d351c00b8b22b89a90e9366a9590a8251317a7c776f6421b0f5671d451",
+        "focus": [
+          "q2"
+        ],
+        "include": [
+          "s1.3"
+        ],
+        "lang": "en",
+        "ticket": "292e187984397fbb27f8888e"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "292e187984397fbb27f8888e",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q2",
+            "stop": "gap",
+            "note": "The box accepts a book now. Only the later staff scan updates the record."
+          }
+        ],
+        "add": [
+          {
+            "id": "scan",
+            "kind": "rule",
+            "text": "Deposits do not update the loan record. A staff scan the next day updates it.",
+            "cite": [
+              "s1.3"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "scan",
+            "to": "q2",
+            "rel": "contradicts",
+            "note": "The two events occur at different times."
+          }
+        ]
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "a89b7530dcc0ba71f15769ef8f54dea39ae3bccd4b3feb7dd717e13a3140307f",
+        "focus": [
+          "q3"
+        ],
+        "include": [],
+        "lang": "en",
+        "ticket": "ed35ea959ecf9eb23b7003a4"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "ed35ea959ecf9eb23b7003a4",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q3",
+            "stop": "gap",
+            "note": "No before-and-after waiting times were supplied."
+          }
+        ],
+        "add": [],
+        "links": []
+      }
+    }
+  ],
+  "head": "de0538804776e8888ca65ef5a4c6c07564b90aa53a45932370a74b44570401f7"
+}

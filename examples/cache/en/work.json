@@ -1,0 +1,222 @@
+{
+  "version": "dag-work/2",
+  "seed": {
+    "version": "dag-sources/1",
+    "bundleId": "2cbe2cfcb07476e690c71d5282a2b0f800c50db50d33ab8d886f4ff4c30af57f",
+    "sources": [
+      {
+        "id": "a",
+        "title": "answer.txt",
+        "role": "answer",
+        "text": "Median latency fell by 40%.\nEvery request got faster.\nOur server bill will drop by 40%.\n",
+        "sha256": "82071f1b792f6414a0eea4a3e0ffd3d9bda9adf930e3010bd8d7f5384b702e7f"
+      },
+      {
+        "id": "s1",
+        "title": "timings.txt",
+        "role": "source",
+        "text": "ID   Before     After\nA    135 ms  →   90 ms\nB    160 ms  →   75 ms\nC    200 ms  →  120 ms\nD    235 ms  →  145 ms\nE    240 ms  →  310 ms\n",
+        "sha256": "58e657c47442ff94fcb213151e5a8619134043cfc17d7b5a83d2f441bd0214f9"
+      },
+      {
+        "id": "s2",
+        "title": "method.txt",
+        "role": "source",
+        "text": "Sort five times from shortest to longest. The third is the median.\nRelative decrease = (previous median − new median) / previous median.\nOne replay per request in each configuration. We recorded elapsed time only.\n",
+        "sha256": "72478bb4b1596dcb4ad24aba9ce2032848d1d62913e96bcaee4c2c3ff8c1503a"
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "7d4726dc689999ca775351f3ff5510647acaa2d2018970a066e24cb3e57e1fbf",
+        "focus": [
+          "q1"
+        ],
+        "include": [
+          "s1.2",
+          "s1.3",
+          "s1.4",
+          "s1.5",
+          "s1.6",
+          "s2.1",
+          "s2.2"
+        ],
+        "lang": "en",
+        "ticket": "cc34cb2157636063edba3592"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "cc34cb2157636063edba3592",
+        "edits": [
+          {
+            "id": "q1",
+            "needs": "decrease",
+            "note": "The median went from 200 ms to 120 ms. Open the calculation to check the two values."
+          }
+        ],
+        "add": [
+          {
+            "id": "decrease",
+            "kind": "step",
+            "text": "(200 − 120) / 200 = 40%",
+            "cite": [
+              "s2.2"
+            ],
+            "needs": {
+              "all": [
+                "middle",
+                "rowA",
+                "rowB",
+                "rowC",
+                "rowD",
+                "rowE"
+              ]
+            },
+            "note": "Sorted before: 135, 160, 200, 235, 240. Sorted after: 75, 90, 120, 145, 310. Take the third time in each list, in milliseconds."
+          },
+          {
+            "id": "middle",
+            "kind": "definition",
+            "text": "Sort five times from shortest to longest. The third is the median.",
+            "cite": [
+              "s2.1"
+            ]
+          },
+          {
+            "id": "rowA",
+            "kind": "observation",
+            "text": "A    135 ms  →   90 ms",
+            "cite": [
+              "s1.2"
+            ]
+          },
+          {
+            "id": "rowB",
+            "kind": "observation",
+            "text": "B    160 ms  →   75 ms",
+            "cite": [
+              "s1.3"
+            ]
+          },
+          {
+            "id": "rowC",
+            "kind": "observation",
+            "text": "C    200 ms  →  120 ms",
+            "cite": [
+              "s1.4"
+            ]
+          },
+          {
+            "id": "rowD",
+            "kind": "observation",
+            "text": "D    235 ms  →  145 ms",
+            "cite": [
+              "s1.5"
+            ]
+          },
+          {
+            "id": "rowE",
+            "kind": "observation",
+            "text": "E    240 ms  →  310 ms",
+            "cite": [
+              "s1.6"
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "ce87e04e6c60cd89dcf3e6298235e187402afd857624d697c29f980f5f97d5fe",
+        "focus": [
+          "q2"
+        ],
+        "include": [
+          "s1.6"
+        ],
+        "lang": "en",
+        "ticket": "aa2a06af0882ee978e11a10f"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "aa2a06af0882ee978e11a10f",
+        "edits": [
+          {
+            "id": "q2",
+            "stop": "gap",
+            "note": "Request E took 70 ms longer, rising from 240 to 310 ms. A lower median can hide a slower request."
+          }
+        ],
+        "add": [],
+        "links": [
+          {
+            "from": "rowE",
+            "to": "q2",
+            "rel": "contradicts",
+            "note": "One slower request challenges the word “every”."
+          }
+        ]
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "c4e3a4cc3ecc7bb1fc67386dc5a437e1189085caeb5b07450876afdb7ad1c75f",
+        "focus": [
+          "q3"
+        ],
+        "include": [
+          "s2.3"
+        ],
+        "lang": "en",
+        "ticket": "bc209bca0a3b76bc978b3027"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "bc209bca0a3b76bc978b3027",
+        "edits": [
+          {
+            "id": "q3",
+            "needs": {
+              "all": [
+                "pricing",
+                "bill"
+              ]
+            },
+            "note": "To carry the same percentage over to the bill, we need a pricing assumption and usage records."
+          }
+        ],
+        "add": [
+          {
+            "id": "pricing",
+            "kind": "assumption",
+            "text": "Assume the bill scales directly with median latency.",
+            "note": "This is an inferred condition. The supplied material gives no such pricing rule."
+          },
+          {
+            "id": "bill",
+            "kind": "gap",
+            "text": "The rates and billed usage before and after are missing.",
+            "note": "The replay recorded elapsed time only.",
+            "cite": [
+              "s2.3"
+            ]
+          }
+        ],
+        "links": []
+      }
+    }
+  ],
+  "head": "3e99e0ae23c98e142d718bb78bcb20c2d84166a409e818500164023b4b151005"
+}

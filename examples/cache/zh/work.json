@@ -1,0 +1,222 @@
+{
+  "version": "dag-work/2",
+  "seed": {
+    "version": "dag-sources/1",
+    "bundleId": "fc659771de1c6531d0737cd0847b95e8a4ae77d1397a50bf4eddbbe5fc9d4910",
+    "sources": [
+      {
+        "id": "a",
+        "title": "answer.txt",
+        "role": "answer",
+        "text": "响应时间的中位数下降了 40%。\n每个请求都变快了。\n服务器账单也会减少 40%。\n",
+        "sha256": "79661a3cca2771cfa110375e51281394fde2f366160d9fabdc631537abe943f2"
+      },
+      {
+        "id": "s1",
+        "title": "timings.txt",
+        "role": "source",
+        "text": "请求   缓存前     缓存后\nA    135 ms  →   90 ms\nB    160 ms  →   75 ms\nC    200 ms  →  120 ms\nD    235 ms  →  145 ms\nE    240 ms  →  310 ms\n",
+        "sha256": "ccbcb662a28b85fd536628b1c32e085d2ecc3326c9ce9db8dad8ca6528fea2b8"
+      },
+      {
+        "id": "s2",
+        "title": "method.txt",
+        "role": "source",
+        "text": "把五个响应时间从短到长排序，第三个就是中位数。\n相对降幅 =（原中位数 − 新中位数）÷ 原中位数。\n使用缓存前后，每个请求各回放一次。只记录了响应时间。\n",
+        "sha256": "75970780f2b96ffd73f10c097f6ab927b1129874bc1df0a8f7a2a4427536ec3f"
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "3924dec1335db3ba48e619b99caecfa8d39a887676a8120969155ae309d55dbf",
+        "focus": [
+          "q1"
+        ],
+        "include": [
+          "s1.2",
+          "s1.3",
+          "s1.4",
+          "s1.5",
+          "s1.6",
+          "s2.1",
+          "s2.2"
+        ],
+        "lang": "zh",
+        "ticket": "66da7b1dcd0c149d6bf3e9b7"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "66da7b1dcd0c149d6bf3e9b7",
+        "edits": [
+          {
+            "id": "q1",
+            "needs": "decrease",
+            "note": "中位数从 200 ms 降到 120 ms。点击下面的算式核对取值。"
+          }
+        ],
+        "add": [
+          {
+            "id": "decrease",
+            "kind": "step",
+            "text": "(200 − 120) / 200 = 40%",
+            "cite": [
+              "s2.2"
+            ],
+            "needs": {
+              "all": [
+                "middle",
+                "rowA",
+                "rowB",
+                "rowC",
+                "rowD",
+                "rowE"
+              ]
+            },
+            "note": "从小到大排列，缓存前为 135, 160, 200, 235, 240，缓存后为 75, 90, 120, 145, 310。各取第三个，单位为毫秒。"
+          },
+          {
+            "id": "middle",
+            "kind": "definition",
+            "text": "把五个响应时间从短到长排序，第三个就是中位数。",
+            "cite": [
+              "s2.1"
+            ]
+          },
+          {
+            "id": "rowA",
+            "kind": "observation",
+            "text": "A    135 ms  →   90 ms",
+            "cite": [
+              "s1.2"
+            ]
+          },
+          {
+            "id": "rowB",
+            "kind": "observation",
+            "text": "B    160 ms  →   75 ms",
+            "cite": [
+              "s1.3"
+            ]
+          },
+          {
+            "id": "rowC",
+            "kind": "observation",
+            "text": "C    200 ms  →  120 ms",
+            "cite": [
+              "s1.4"
+            ]
+          },
+          {
+            "id": "rowD",
+            "kind": "observation",
+            "text": "D    235 ms  →  145 ms",
+            "cite": [
+              "s1.5"
+            ]
+          },
+          {
+            "id": "rowE",
+            "kind": "observation",
+            "text": "E    240 ms  →  310 ms",
+            "cite": [
+              "s1.6"
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "367bbed18d400f513773be7e2d93414d6dbb11340e9b64df13beb01cdb4b200c",
+        "focus": [
+          "q2"
+        ],
+        "include": [
+          "s1.6"
+        ],
+        "lang": "zh",
+        "ticket": "fff494a554a15e4b33a12aab"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "fff494a554a15e4b33a12aab",
+        "edits": [
+          {
+            "id": "q2",
+            "stop": "gap",
+            "note": "请求 E 从 240 ms 增至 310 ms，慢了 70 ms。中位数下降，仍可能有个别请求变慢。"
+          }
+        ],
+        "add": [],
+        "links": [
+          {
+            "from": "rowE",
+            "to": "q2",
+            "rel": "contradicts",
+            "note": "只要有一个请求变慢，“每个”就不成立。"
+          }
+        ]
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "64199a176fa28406eff9b56dec6975b2802c95010818a295b2490f50784bab52",
+        "focus": [
+          "q3"
+        ],
+        "include": [
+          "s2.3"
+        ],
+        "lang": "zh",
+        "ticket": "314fd6b7e58f2f69a9e05501"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "author": "fixture",
+        "ticket": "314fd6b7e58f2f69a9e05501",
+        "edits": [
+          {
+            "id": "q3",
+            "needs": {
+              "all": [
+                "pricing",
+                "bill"
+              ]
+            },
+            "note": "把响应时间的降幅直接用在账单上，需要额外的计费假设和用量记录。"
+          }
+        ],
+        "add": [
+          {
+            "id": "pricing",
+            "kind": "assumption",
+            "text": "假设费用与响应时间中位数成正比。",
+            "note": "这是推断需要的条件，材料没有给出这种计价规则。"
+          },
+          {
+            "id": "bill",
+            "kind": "gap",
+            "text": "缺少计费单价和前后两次的实际用量。",
+            "note": "实验只记录了请求响应时间。",
+            "cite": [
+              "s2.3"
+            ]
+          }
+        ],
+        "links": []
+      }
+    }
+  ],
+  "head": "93029300c1b6f6d991b63df2b3d1b4058069a5fea6e736ccbce5e9ef2f661e59"
+}

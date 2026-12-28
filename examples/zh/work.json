@@ -1,0 +1,171 @@
+{
+  "version": "dag-work/2",
+  "seed": {
+    "version": "dag-sources/1",
+    "bundleId": "82b434c955c9197e11a53593481e4691023720d5a0fd6f3d4094200da684a65e",
+    "sources": [
+      {
+        "id": "a",
+        "title": "answer.txt",
+        "role": "answer",
+        "text": "图书馆闭馆后，读者仍能在门外还书。\n书一投入还书箱，借阅记录就会立刻更新。\n新还书箱让排队时间缩短了一半。\n",
+        "sha256": "b89b6b7e0e9319ece3775a57dd7b472dbc8608638cc57cc99237441205a55dc4"
+      },
+      {
+        "id": "s1",
+        "title": "desk.txt",
+        "role": "source",
+        "text": "还书服务说明 · 演示材料\n闭馆后，门外还书箱仍可使用。\n投书时不更新借阅记录。次日馆员扫码后才更新。\n",
+        "sha256": "6562f0169a1e714f450c45b03de15852be6cc1492da50f7f8d69acf0bfff0027"
+      },
+      {
+        "id": "s2",
+        "title": "log.txt",
+        "role": "source",
+        "text": "值班记录 · 合成示例\n18:00  图书馆闭馆\n20:15  门外还书箱接收一本书\n",
+        "sha256": "73264ce1c7a7d08d815c9a670dc2030254df029fad3d3bac087ea73a0d55b5c1"
+      }
+    ]
+  },
+  "events": [
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "f5e92140f54b003a1f0c66b4b497c1d0f8498c42d5a0ce16f7a38e8b2b8b50eb",
+        "focus": [
+          "q1"
+        ],
+        "include": [
+          "s1.2",
+          "s2.2",
+          "s2.3"
+        ],
+        "lang": "zh",
+        "ticket": "417c27f6f401d3565688a5d4"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "417c27f6f401d3565688a5d4",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q1",
+            "needs": {
+              "any": [
+                "policy",
+                {
+                  "all": [
+                    "closed",
+                    "returned"
+                  ]
+                }
+              ]
+            },
+            "note": "说明确认服务可用。两条值班记录合用，也能定位一次闭馆后的还书。"
+          }
+        ],
+        "add": [
+          {
+            "id": "policy",
+            "kind": "rule",
+            "text": "闭馆后，门外还书箱仍可使用。",
+            "cite": [
+              "s1.2"
+            ]
+          },
+          {
+            "id": "closed",
+            "kind": "observation",
+            "text": "18:00  图书馆闭馆",
+            "cite": [
+              "s2.2"
+            ]
+          },
+          {
+            "id": "returned",
+            "kind": "observation",
+            "text": "20:15  门外还书箱接收一本书",
+            "cite": [
+              "s2.3"
+            ]
+          }
+        ],
+        "links": []
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "fae5d33b7583ea16801775c36024efc385121602c38cc602521b7e4c6cad7170",
+        "focus": [
+          "q2"
+        ],
+        "include": [
+          "s1.3"
+        ],
+        "lang": "zh",
+        "ticket": "d347f29e2d937c4ad98fc6c5"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "d347f29e2d937c4ad98fc6c5",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q2",
+            "stop": "gap",
+            "note": "还书箱当场收书，但借阅状态要等次日扫码才更新。"
+          }
+        ],
+        "add": [
+          {
+            "id": "scan",
+            "kind": "rule",
+            "text": "投书时不更新借阅记录。次日馆员扫码后才更新。",
+            "cite": [
+              "s1.3"
+            ]
+          }
+        ],
+        "links": [
+          {
+            "from": "scan",
+            "to": "q2",
+            "rel": "contradicts",
+            "note": "投书与更新发生在不同时间。"
+          }
+        ]
+      }
+    },
+    {
+      "type": "proposal",
+      "job": {
+        "version": "dag-task/3",
+        "base": "8e6f7ca728ab6ce0e3dd4959accb43e3d924d85088c8ad198e9c2e4ffc0fa5bf",
+        "focus": [
+          "q3"
+        ],
+        "include": [],
+        "lang": "zh",
+        "ticket": "5061c5bf182d7ed9c78a74e2"
+      },
+      "reply": {
+        "version": "dag-proposal/2",
+        "ticket": "5061c5bf182d7ed9c78a74e2",
+        "author": "fixture",
+        "edits": [
+          {
+            "id": "q3",
+            "stop": "gap",
+            "note": "没有改造前后同一时段的排队记录，无法核算减幅。"
+          }
+        ],
+        "add": [],
+        "links": []
+      }
+    }
+  ],
+  "head": "b36c1bc557cc760abceaa1af43f6b976bd35c28ccb6dfea7c9209a79d1c9b1c3"
+}
